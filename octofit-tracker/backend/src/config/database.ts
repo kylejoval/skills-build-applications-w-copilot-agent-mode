@@ -1,10 +1,18 @@
 import mongoose from 'mongoose';
 
-const connectionString = process.env.MONGODB_URI || 'mongodb://localhost:27017/octofit_db';
+const connectionString = process.env.MONGO_URI || process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/octofit_db';
 const db = mongoose.connection;
 
-mongoose
-  .connect(connectionString)
+export const connectDatabase = async () => {
+  if (db.readyState === 1) {
+    return db;
+  }
+
+  await mongoose.connect(connectionString);
+  return db;
+};
+
+connectDatabase()
   .then(() => {
     console.log('Connected to octofit_db');
   })
